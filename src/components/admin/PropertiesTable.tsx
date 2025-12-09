@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { PropertyDB, useDeleteProperty, useUpdateProperty } from "@/hooks/useProperties";
 import { StatusBadge } from "./StatusBadge";
+import { MobilePropertyCard } from "./MobilePropertyCard";
 import { formatCurrency } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -46,9 +47,11 @@ import {
   Star,
   StarOff,
   Search,
-  Plus
+  Plus,
+  SlidersHorizontal
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface PropertiesTableProps {
   properties: PropertyDB[];
@@ -60,6 +63,8 @@ export function PropertiesTable({ properties, isLoading }: PropertiesTableProps)
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [showFilters, setShowFilters] = useState(false);
+  const isMobile = useIsMobile();
 
   const deleteProperty = useDeleteProperty();
   const updateProperty = useUpdateProperty();
@@ -103,9 +108,10 @@ export function PropertiesTable({ properties, isLoading }: PropertiesTableProps)
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row gap-4 justify-between">
-        <div className="flex flex-1 gap-2">
-          <div className="relative flex-1 max-w-sm">
+      {/* Search and Filters */}
+      <div className="space-y-3">
+        <div className="flex gap-2">
+          <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search properties..."
@@ -114,8 +120,26 @@ export function PropertiesTable({ properties, isLoading }: PropertiesTableProps)
               className="pl-9"
             />
           </div>
+          <Button 
+            variant="outline" 
+            size="icon"
+            className="md:hidden shrink-0"
+            onClick={() => setShowFilters(!showFilters)}
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+          </Button>
+          <Button variant="gold" asChild className="hidden md:flex">
+            <Link to="/admin/properties/new">
+              <Plus className="mr-2 h-4 w-4" />
+              Add Property
+            </Link>
+          </Button>
+        </div>
+        
+        {/* Filters - always visible on desktop, toggle on mobile */}
+        <div className={`flex flex-wrap gap-2 ${showFilters ? 'flex' : 'hidden md:flex'}`}>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full md:w-[140px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
@@ -126,7 +150,7 @@ export function PropertiesTable({ properties, isLoading }: PropertiesTableProps)
             </SelectContent>
           </Select>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full md:w-[140px]">
               <SelectValue placeholder="Type" />
             </SelectTrigger>
             <SelectContent>
@@ -138,12 +162,6 @@ export function PropertiesTable({ properties, isLoading }: PropertiesTableProps)
             </SelectContent>
           </Select>
         </div>
-        <Button variant="gold" asChild>
-          <Link to="/admin/properties/new">
-            <Plus className="mr-2 h-4 w-4" />
-            Add Property
-          </Link>
-        </Button>
       </div>
 
       {filteredProperties.length === 0 ? (
@@ -161,7 +179,19 @@ export function PropertiesTable({ properties, isLoading }: PropertiesTableProps)
             </Button>
           )}
         </div>
+      ) : isMobile ? (
+        /* Mobile: Card Layout */
+        <div className="space-y-3">
+          {filteredProperties.map((property) => (
+            <MobilePropertyCard
+              key={property.id}
+              property={property}
+              onDelete={setDeleteId}
+            />
+          ))}
+        </div>
       ) : (
+        /* Desktop: Table Layout */
         <div className="border border-border/50 rounded-lg overflow-hidden">
           <Table>
             <TableHeader>
@@ -276,7 +306,15 @@ export function PropertiesTable({ properties, isLoading }: PropertiesTableProps)
             </TableBody>
           </Table>
         </div>
-      )}
+      )
+
+      /* Mobile FAB */}
+      <Link 
+        to="/admin/properties/new"
+        className="fixed bottom-6 right-6 md:hidden z-50 h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:bg-primary/90 transition-colors"
+      >
+        <Plus className="h-6 w-6" />
+      </Link>
 
       <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <AlertDialogContent>

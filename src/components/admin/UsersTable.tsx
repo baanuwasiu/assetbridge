@@ -3,6 +3,7 @@ import { UserWithRole, useUpdateUserRole, useDeleteUser } from "@/hooks/useUsers
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AvatarUpload } from "./AvatarUpload";
+import { MobileUserCard } from "./MobileUserCard";
 import {
   Table,
   TableBody,
@@ -40,6 +41,7 @@ import { Search, MoreHorizontal, Shield, ShieldCheck, User, Trash2 } from "lucid
 import { formatDistanceToNow } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface UsersTableProps {
   users: UserWithRole[];
@@ -78,6 +80,7 @@ export function UsersTable({ users, isLoading }: UsersTableProps) {
   const [deleteUserId, setDeleteUserId] = useState<string | null>(null);
   const { toast } = useToast();
   const { user: currentUser } = useAuth();
+  const isMobile = useIsMobile();
 
   const updateRole = useUpdateUserRole();
   const deleteUser = useDeleteUser();
@@ -145,7 +148,7 @@ export function UsersTable({ users, isLoading }: UsersTableProps) {
   return (
     <div className="space-y-4">
       {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-4">
+      <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -168,27 +171,48 @@ export function UsersTable({ users, isLoading }: UsersTableProps) {
         </Select>
       </div>
 
-      {/* Table */}
-      <div className="rounded-lg border border-border overflow-hidden">
-        <Table>
-          <TableHeader>
-            <TableRow className="bg-muted/50">
-              <TableHead>User</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead className="hidden md:table-cell">Joined</TableHead>
-              <TableHead className="w-[50px]"></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {filteredUsers.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={4} className="h-24 text-center text-muted-foreground">
-                  No users found.
-                </TableCell>
+      {isMobile ? (
+        /* Mobile: Card Layout */
+        <div className="space-y-3">
+          {filteredUsers.length === 0 ? (
+            <div className="text-center py-12 border border-dashed border-border rounded-lg">
+              <User className="mx-auto h-12 w-12 text-muted-foreground/50" />
+              <h3 className="mt-4 text-lg font-medium text-foreground">No users found</h3>
+            </div>
+          ) : (
+            filteredUsers.map((user) => (
+              <MobileUserCard
+                key={user.id}
+                user={user}
+                isCurrentUser={currentUser?.id === user.user_id}
+                onRoleChange={handleRoleChange}
+                onDelete={setDeleteUserId}
+              />
+            ))
+          )}
+        </div>
+      ) : (
+        /* Desktop: Table Layout */
+        <div className="rounded-lg border border-border overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-muted/50">
+                <TableHead>User</TableHead>
+                <TableHead>Role</TableHead>
+                <TableHead className="hidden md:table-cell">Joined</TableHead>
+                <TableHead className="w-[50px]"></TableHead>
               </TableRow>
-            ) : (
-              filteredUsers.map((user) => {
-                const isCurrentUser = currentUser?.id === user.user_id;
+            </TableHeader>
+            <TableBody>
+              {filteredUsers.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={4} className="h-24 text-center text-muted-foreground">
+                    No users found.
+                  </TableCell>
+                </TableRow>
+              ) : (
+                filteredUsers.map((user) => {
+                  const isCurrentUser = currentUser?.id === user.user_id;
 
                 return (
                   <TableRow key={user.id} className="group">
@@ -293,12 +317,13 @@ export function UsersTable({ users, isLoading }: UsersTableProps) {
                       </DropdownMenu>
                     </TableCell>
                   </TableRow>
-                );
-              })
-            )}
-          </TableBody>
-        </Table>
-      </div>
+                  );
+                })
+              )}
+            </TableBody>
+          </Table>
+        </div>
+      )}
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={!!deleteUserId} onOpenChange={() => setDeleteUserId(null)}>
