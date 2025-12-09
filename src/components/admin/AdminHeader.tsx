@@ -14,6 +14,7 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { NotificationsDropdown } from "./NotificationsDropdown";
+import { PushNotificationToggle } from "./PushNotificationToggle";
 
 const breadcrumbMap: Record<string, string> = {
   "/admin": "Dashboard",
@@ -105,6 +106,7 @@ export function AdminHeader() {
             <span className="sr-only">Toggle theme</span>
           </Button>
 
+          <PushNotificationToggle />
           <NotificationsDropdown />
 
           <DropdownMenu>
