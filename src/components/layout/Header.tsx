@@ -42,10 +42,10 @@ export function Header({ transparent = false }: HeaderProps) {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
         showSolidBg
-          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-soft"
-          : "bg-transparent"
+          ? "bg-background/90 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-black/5 dark:shadow-black/20"
+          : "bg-transparent backdrop-blur-none border-b border-transparent shadow-none"
       )}
     >
       <nav className="container-luxury">
