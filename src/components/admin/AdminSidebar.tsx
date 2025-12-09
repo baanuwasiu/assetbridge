@@ -39,7 +39,7 @@ const settingsNavItems = [
 ];
 
 export function AdminSidebar() {
-  const { state, toggleSidebar } = useSidebar();
+  const { state, toggleSidebar, setOpenMobile, isMobile } = useSidebar();
   const collapsed = state === "collapsed";
   const location = useLocation();
   const { signOut } = useAuth();
@@ -49,6 +49,12 @@ export function AdminSidebar() {
       return location.pathname === "/admin";
     }
     return location.pathname.startsWith(path);
+  };
+
+  const handleNavClick = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
   };
 
   return (
@@ -92,6 +98,7 @@ export function AdminSidebar() {
                     <NavLink
                       to={item.url}
                       end={item.url === "/admin"}
+                      onClick={handleNavClick}
                       className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ${
                         isActive(item.url)
                           ? "bg-sidebar-accent text-sidebar-primary font-medium"
@@ -120,6 +127,7 @@ export function AdminSidebar() {
                   <SidebarMenuButton asChild>
                     <NavLink
                       to={item.url}
+                      onClick={handleNavClick}
                       className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ${
                         isActive(item.url)
                           ? "bg-sidebar-accent text-sidebar-primary font-medium"
