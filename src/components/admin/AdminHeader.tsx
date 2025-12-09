@@ -1,5 +1,6 @@
-import { Bell, Plus, ExternalLink } from "lucide-react";
+import { Bell, Plus, ExternalLink, Moon, Sun } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -25,6 +26,7 @@ const breadcrumbMap: Record<string, string> = {
 export function AdminHeader() {
   const { user, signOut, role } = useAuth();
   const location = useLocation();
+  const { theme, setTheme } = useTheme();
 
   const getBreadcrumbs = () => {
     const paths = location.pathname.split("/").filter(Boolean);
@@ -84,6 +86,17 @@ export function AdminHeader() {
               <Plus className="mr-2 h-4 w-4" />
               Add Property
             </Link>
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="relative"
+          >
+            <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+            <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+            <span className="sr-only">Toggle theme</span>
           </Button>
 
           <Button variant="ghost" size="icon" className="relative">
