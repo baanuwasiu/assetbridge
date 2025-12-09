@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { PropertyDB, useDeleteProperty, useUpdateProperty } from "@/hooks/useProperties";
 import { StatusBadge } from "./StatusBadge";
+import { formatCurrency } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -89,11 +90,7 @@ export function PropertiesTable({ properties, isLoading }: PropertiesTableProps)
 
   const formatPrice = (property: PropertyDB) => {
     if (!property.price) return "Price on request";
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: property.currency,
-      maximumFractionDigits: 0
-    }).format(property.price);
+    return formatCurrency(property.price, property.currency || "NGN");
   };
 
   if (isLoading) {

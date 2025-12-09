@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Bed, Bath, Maximize, MapPin } from "lucide-react";
 import { Property } from "@/types/property";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import { cn, formatPropertyPrice } from "@/lib/utils";
 
 interface PropertyCardProps {
   property: Property;
@@ -10,22 +10,6 @@ interface PropertyCardProps {
 }
 
 export function PropertyCard({ property, className }: PropertyCardProps) {
-  const formatPrice = (property: Property): string => {
-    if (property.priceLabel === "PRICE_ON_REQUEST") {
-      return "Price on Request";
-    }
-    
-    const price = property.price?.toLocaleString() ?? "0";
-    const frequency = property.paymentFrequency === "PER_MONTH" 
-      ? "/month" 
-      : property.paymentFrequency === "PER_YEAR"
-      ? "/year"
-      : property.paymentFrequency === "PER_WEEK"
-      ? "/week"
-      : "";
-    
-    return `$${price}${frequency}`;
-  };
 
   const getListingTypeBadge = (type: string) => {
     const styles: Record<string, string> = {
@@ -103,7 +87,7 @@ export function PropertyCard({ property, className }: PropertyCardProps) {
         {/* Price Tag */}
         <div className="absolute bottom-4 left-4">
           <span className="text-lg font-display font-bold text-primary-foreground drop-shadow-lg">
-            {formatPrice(property)}
+            {formatPropertyPrice(property.price, property.currency, property.priceLabel, property.paymentFrequency)}
           </span>
         </div>
       </div>
