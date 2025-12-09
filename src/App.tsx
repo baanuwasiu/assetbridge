@@ -10,6 +10,7 @@ import Properties from "./pages/Properties";
 import PropertyDetail from "./pages/PropertyDetail";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Install from "./pages/Install";
 import NotFound from "./pages/NotFound";
 import AdminAuth from "./pages/admin/AdminAuth";
 import AdminLayout from "./pages/admin/AdminLayout";
@@ -37,6 +38,7 @@ const App = () => (
               <Route path="/properties/:slug" element={<PropertyDetail />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/install" element={<Install />} />
               
               {/* Admin Routes */}
               <Route path="/admin/auth" element={<AdminAuth />} />
