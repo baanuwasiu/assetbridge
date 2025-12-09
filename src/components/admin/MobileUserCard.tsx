@@ -81,17 +81,12 @@ export function MobileUserCard({ user, isCurrentUser, onRoleChange, onDelete }: 
             userName={user.full_name}
             size="sm"
           />
-          <div className="flex-1 min-w-0">
-            <p className="font-medium text-foreground truncate">
-              {user.full_name || "Unnamed User"}
-              {isCurrentUser && (
-                <span className="ml-2 text-xs text-muted-foreground">(You)</span>
-              )}
-            </p>
-            <p className="text-xs text-muted-foreground truncate">
-              {user.user_id}
-            </p>
-          </div>
+          <p className="flex-1 min-w-0 font-medium text-foreground truncate">
+            {user.full_name || "Unnamed User"}
+            {isCurrentUser && (
+              <span className="ml-2 text-xs text-muted-foreground">(You)</span>
+            )}
+          </p>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0">
