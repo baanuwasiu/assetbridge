@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,20 +17,35 @@ interface HeaderProps {
 
 export function Header({ transparent = false }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 100);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Check initial scroll position
+    
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const isActive = (href: string) => {
     if (href === "/") return location.pathname === "/";
     return location.pathname.startsWith(href);
   };
 
+  // Show solid background if scrolled OR if not transparent mode
+  const showSolidBg = isScrolled || !transparent;
+
   return (
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        transparent
-          ? "bg-transparent"
-          : "bg-background/95 backdrop-blur-md border-b border-border shadow-soft"
+        showSolidBg
+          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-soft"
+          : "bg-transparent"
       )}
     >
       <nav className="container-luxury">
@@ -39,8 +54,8 @@ export function Header({ transparent = false }: HeaderProps) {
           <Link to="/" className="flex items-center space-x-2">
             <span
               className={cn(
-                "text-2xl font-display font-bold tracking-tight",
-                transparent ? "text-primary-foreground" : "text-primary"
+                "text-2xl font-display font-bold tracking-tight transition-colors duration-300",
+                showSolidBg ? "text-primary" : "text-primary-foreground"
               )}
             >
               Centre<span className="text-accent">Point</span>
@@ -55,13 +70,13 @@ export function Header({ transparent = false }: HeaderProps) {
                 to={item.href}
                 className={cn(
                   "relative text-sm font-medium transition-colors duration-200",
-                  transparent
-                    ? "text-primary-foreground/90 hover:text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground",
+                  showSolidBg
+                    ? "text-muted-foreground hover:text-foreground"
+                    : "text-primary-foreground/90 hover:text-primary-foreground",
                   isActive(item.href) &&
-                    (transparent
-                      ? "text-primary-foreground"
-                      : "text-foreground"),
+                    (showSolidBg
+                      ? "text-foreground"
+                      : "text-primary-foreground"),
                   "after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full",
                   isActive(item.href) && "after:w-full"
                 )}
@@ -77,16 +92,16 @@ export function Header({ transparent = false }: HeaderProps) {
               href="tel:+1234567890"
               className={cn(
                 "flex items-center gap-2 text-sm font-medium transition-colors",
-                transparent
-                  ? "text-primary-foreground/90 hover:text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground"
+                showSolidBg
+                  ? "text-muted-foreground hover:text-foreground"
+                  : "text-primary-foreground/90 hover:text-primary-foreground"
               )}
             >
               <Phone className="h-4 w-4" />
               +1 (234) 567-890
             </a>
             <Button
-              variant={transparent ? "hero" : "gold"}
+              variant={showSolidBg ? "gold" : "hero"}
               size="default"
               asChild
             >
@@ -103,15 +118,15 @@ export function Header({ transparent = false }: HeaderProps) {
             {mobileMenuOpen ? (
               <X
                 className={cn(
-                  "h-6 w-6",
-                  transparent ? "text-primary-foreground" : "text-foreground"
+                  "h-6 w-6 transition-colors duration-300",
+                  showSolidBg ? "text-foreground" : "text-primary-foreground"
                 )}
               />
             ) : (
               <Menu
                 className={cn(
-                  "h-6 w-6",
-                  transparent ? "text-primary-foreground" : "text-foreground"
+                  "h-6 w-6 transition-colors duration-300",
+                  showSolidBg ? "text-foreground" : "text-primary-foreground"
                 )}
               />
             )}
