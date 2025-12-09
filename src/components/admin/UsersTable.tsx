@@ -224,17 +224,12 @@ export function UsersTable({ users, isLoading }: UsersTableProps) {
                           userName={user.full_name}
                           size="sm"
                         />
-                        <div>
-                          <p className="font-medium text-foreground">
-                            {user.full_name || "Unnamed User"}
-                            {isCurrentUser && (
-                              <span className="ml-2 text-xs text-muted-foreground">(You)</span>
-                            )}
-                          </p>
-                          <p className="text-xs text-muted-foreground truncate max-w-[200px]">
-                            {user.user_id}
-                          </p>
-                        </div>
+                        <p className="font-medium text-foreground">
+                          {user.full_name || "Unnamed User"}
+                          {isCurrentUser && (
+                            <span className="ml-2 text-xs text-muted-foreground">(You)</span>
+                          )}
+                        </p>
                       </div>
                     </TableCell>
                     <TableCell>
