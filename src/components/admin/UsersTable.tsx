@@ -2,7 +2,7 @@ import { useState } from "react";
 import { UserWithRole, useUpdateUserRole, useDeleteUser } from "@/hooks/useUsers";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { AvatarUpload } from "./AvatarUpload";
 import {
   Table,
   TableBody,
@@ -189,25 +189,17 @@ export function UsersTable({ users, isLoading }: UsersTableProps) {
             ) : (
               filteredUsers.map((user) => {
                 const isCurrentUser = currentUser?.id === user.user_id;
-                const initials = user.full_name
-                  ? user.full_name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")
-                      .toUpperCase()
-                      .slice(0, 2)
-                  : "U";
 
                 return (
                   <TableRow key={user.id} className="group">
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <Avatar className="h-9 w-9">
-                          <AvatarImage src={user.avatar_url || ""} />
-                          <AvatarFallback className="bg-primary/10 text-primary text-sm font-medium">
-                            {initials}
-                          </AvatarFallback>
-                        </Avatar>
+                        <AvatarUpload
+                          userId={user.user_id}
+                          currentAvatarUrl={user.avatar_url}
+                          userName={user.full_name}
+                          size="sm"
+                        />
                         <div>
                           <p className="font-medium text-foreground">
                             {user.full_name || "Unnamed User"}
