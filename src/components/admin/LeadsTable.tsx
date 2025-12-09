@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { LeadWithProperty, useDeleteLead, useUpdateLead } from "@/hooks/useLeads";
 import { StatusBadge } from "./StatusBadge";
+import { MobileLeadCard } from "./MobileLeadCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -55,9 +56,11 @@ import {
   MessageSquare,
   Building2,
   Calendar,
-  User
+  User,
+  SlidersHorizontal
 } from "lucide-react";
 import { format, formatDistanceToNow } from "date-fns";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface LeadsTableProps {
   leads: LeadWithProperty[];
@@ -71,6 +74,8 @@ export function LeadsTable({ leads, isLoading }: LeadsTableProps) {
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [selectedLead, setSelectedLead] = useState<LeadWithProperty | null>(null);
   const [notes, setNotes] = useState("");
+  const [showFilters, setShowFilters] = useState(false);
+  const isMobile = useIsMobile();
 
   const deleteLead = useDeleteLead();
   const updateLead = useUpdateLead();
@@ -118,42 +123,57 @@ export function LeadsTable({ leads, isLoading }: LeadsTableProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row gap-4">
-        <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Search leads..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
-          />
+      {/* Search and Filters */}
+      <div className="space-y-3">
+        <div className="flex gap-2">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search leads..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          <Button 
+            variant="outline" 
+            size="icon"
+            className="md:hidden shrink-0"
+            onClick={() => setShowFilters(!showFilters)}
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+          </Button>
         </div>
-        <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className="w-[160px]">
-            <SelectValue placeholder="Status" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Status</SelectItem>
-            <SelectItem value="NEW">New</SelectItem>
-            <SelectItem value="IN_PROGRESS">In Progress</SelectItem>
-            <SelectItem value="CONTACTED">Contacted</SelectItem>
-            <SelectItem value="QUALIFIED">Qualified</SelectItem>
-            <SelectItem value="NOT_INTERESTED">Not Interested</SelectItem>
-            <SelectItem value="CONVERTED">Converted</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select value={sourceFilter} onValueChange={setSourceFilter}>
-          <SelectTrigger className="w-[160px]">
-            <SelectValue placeholder="Source" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Sources</SelectItem>
-            <SelectItem value="WEBSITE_FORM">Website Form</SelectItem>
-            <SelectItem value="WHATSAPP_LINK">WhatsApp</SelectItem>
-            <SelectItem value="PHONE_CALL">Phone Call</SelectItem>
-            <SelectItem value="MANUAL_ENTRY">Manual Entry</SelectItem>
-          </SelectContent>
-        </Select>
+        
+        {/* Filters */}
+        <div className={`flex flex-wrap gap-2 ${showFilters ? 'flex' : 'hidden md:flex'}`}>
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger className="w-full md:w-[160px]">
+              <SelectValue placeholder="Status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Status</SelectItem>
+              <SelectItem value="NEW">New</SelectItem>
+              <SelectItem value="IN_PROGRESS">In Progress</SelectItem>
+              <SelectItem value="CONTACTED">Contacted</SelectItem>
+              <SelectItem value="QUALIFIED">Qualified</SelectItem>
+              <SelectItem value="NOT_INTERESTED">Not Interested</SelectItem>
+              <SelectItem value="CONVERTED">Converted</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select value={sourceFilter} onValueChange={setSourceFilter}>
+            <SelectTrigger className="w-full md:w-[160px]">
+              <SelectValue placeholder="Source" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Sources</SelectItem>
+              <SelectItem value="WEBSITE_FORM">Website Form</SelectItem>
+              <SelectItem value="WHATSAPP_LINK">WhatsApp</SelectItem>
+              <SelectItem value="PHONE_CALL">Phone Call</SelectItem>
+              <SelectItem value="MANUAL_ENTRY">Manual Entry</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       {filteredLeads.length === 0 ? (
@@ -166,7 +186,21 @@ export function LeadsTable({ leads, isLoading }: LeadsTableProps) {
               : "Try adjusting your search or filters."}
           </p>
         </div>
+      ) : isMobile ? (
+        /* Mobile: Card Layout */
+        <div className="space-y-3">
+          {filteredLeads.map((lead) => (
+            <MobileLeadCard
+              key={lead.id}
+              lead={lead}
+              onDelete={setDeleteId}
+              onOpen={openLeadDetails}
+              onStatusChange={handleStatusChange}
+            />
+          ))}
+        </div>
       ) : (
+        /* Desktop: Table Layout */
         <div className="border border-border/50 rounded-lg overflow-hidden">
           <Table>
             <TableHeader>
