@@ -1,0 +1,136 @@
+import { Bell, Plus, ExternalLink } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/hooks/useAuth";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+
+const breadcrumbMap: Record<string, string> = {
+  "/admin": "Dashboard",
+  "/admin/properties": "Properties",
+  "/admin/properties/new": "New Property",
+  "/admin/leads": "Leads",
+  "/admin/analytics": "Analytics",
+  "/admin/settings": "Settings"
+};
+
+export function AdminHeader() {
+  const { user, signOut, role } = useAuth();
+  const location = useLocation();
+
+  const getBreadcrumbs = () => {
+    const paths = location.pathname.split("/").filter(Boolean);
+    const breadcrumbs: { label: string; path: string }[] = [];
+
+    let currentPath = "";
+    for (const path of paths) {
+      currentPath += `/${path}`;
+      const label = breadcrumbMap[currentPath];
+      if (label) {
+        breadcrumbs.push({ label, path: currentPath });
+      }
+    }
+
+    return breadcrumbs;
+  };
+
+  const breadcrumbs = getBreadcrumbs();
+  const userInitials = user?.email?.slice(0, 2).toUpperCase() || "AD";
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="flex h-16 items-center justify-between px-4 md:px-6">
+        <div className="flex items-center gap-4">
+          <SidebarTrigger className="md:hidden" />
+          <nav className="hidden md:flex items-center gap-2 text-sm">
+            {breadcrumbs.map((crumb, index) => (
+              <div key={crumb.path} className="flex items-center gap-2">
+                {index > 0 && (
+                  <span className="text-muted-foreground">/</span>
+                )}
+                <Link
+                  to={crumb.path}
+                  className={`transition-colors ${
+                    index === breadcrumbs.length - 1
+                      ? "text-foreground font-medium"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {crumb.label}
+                </Link>
+              </div>
+            ))}
+          </nav>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <Button variant="outline" size="sm" asChild className="hidden sm:flex">
+            <Link to="/" target="_blank">
+              <ExternalLink className="mr-2 h-4 w-4" />
+              View Site
+            </Link>
+          </Button>
+
+          <Button variant="gold" size="sm" asChild className="hidden sm:flex">
+            <Link to="/admin/properties/new">
+              <Plus className="mr-2 h-4 w-4" />
+              Add Property
+            </Link>
+          </Button>
+
+          <Button variant="ghost" size="icon" className="relative">
+            <Bell className="h-5 w-5" />
+            <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-primary text-[10px] font-medium text-primary-foreground flex items-center justify-center">
+              3
+            </span>
+          </Button>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="relative h-9 w-9 rounded-full">
+                <Avatar className="h-9 w-9">
+                  <AvatarImage src="" alt={user?.email || "Admin"} />
+                  <AvatarFallback className="bg-primary/10 text-primary text-sm font-medium">
+                    {userInitials}
+                  </AvatarFallback>
+                </Avatar>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56" align="end" forceMount>
+              <DropdownMenuLabel className="font-normal">
+                <div className="flex flex-col space-y-1">
+                  <p className="text-sm font-medium leading-none">{user?.email}</p>
+                  <p className="text-xs leading-none text-muted-foreground capitalize">
+                    {role || "User"}
+                  </p>
+                </div>
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Link to="/admin/settings">Settings</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link to="/" target="_blank">View Site</Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                className="text-destructive focus:text-destructive"
+                onClick={signOut}
+              >
+                Sign Out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+    </header>
+  );
+}

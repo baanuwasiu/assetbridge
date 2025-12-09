@@ -14,16 +14,239 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      leads: {
+        Row: {
+          assigned_to_user_id: string | null
+          created_at: string | null
+          email: string | null
+          full_name: string
+          id: string
+          internal_notes: string | null
+          last_contacted_at: string | null
+          lead_source: string | null
+          message: string
+          phone_number: string | null
+          preferred_contact_method: string | null
+          property_id: string | null
+          status: string | null
+          tags: string[] | null
+          updated_at: string | null
+        }
+        Insert: {
+          assigned_to_user_id?: string | null
+          created_at?: string | null
+          email?: string | null
+          full_name: string
+          id?: string
+          internal_notes?: string | null
+          last_contacted_at?: string | null
+          lead_source?: string | null
+          message: string
+          phone_number?: string | null
+          preferred_contact_method?: string | null
+          property_id?: string | null
+          status?: string | null
+          tags?: string[] | null
+          updated_at?: string | null
+        }
+        Update: {
+          assigned_to_user_id?: string | null
+          created_at?: string | null
+          email?: string | null
+          full_name?: string
+          id?: string
+          internal_notes?: string | null
+          last_contacted_at?: string | null
+          lead_source?: string | null
+          message?: string
+          phone_number?: string | null
+          preferred_contact_method?: string | null
+          property_id?: string | null
+          status?: string | null
+          tags?: string[] | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leads_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string | null
+          full_name: string | null
+          id: string
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      properties: {
+        Row: {
+          amenities: string[] | null
+          area_unit: string | null
+          availability_status: string | null
+          bathrooms: number | null
+          bedrooms: number | null
+          created_at: string | null
+          created_by: string | null
+          currency: string | null
+          description: string | null
+          featured: boolean | null
+          features: string[] | null
+          furnishing: string | null
+          gallery_images: string[] | null
+          id: string
+          listing_type: string
+          location: Json | null
+          main_image: string | null
+          parking_spaces: number | null
+          payment_frequency: string | null
+          price: number | null
+          price_label: string | null
+          priority_score: number | null
+          property_type: string
+          published_at: string | null
+          reference_code: string
+          short_description: string | null
+          slug: string
+          status: string | null
+          title: string
+          toilets: number | null
+          total_area: number | null
+          updated_at: string | null
+          year_built: number | null
+        }
+        Insert: {
+          amenities?: string[] | null
+          area_unit?: string | null
+          availability_status?: string | null
+          bathrooms?: number | null
+          bedrooms?: number | null
+          created_at?: string | null
+          created_by?: string | null
+          currency?: string | null
+          description?: string | null
+          featured?: boolean | null
+          features?: string[] | null
+          furnishing?: string | null
+          gallery_images?: string[] | null
+          id?: string
+          listing_type: string
+          location?: Json | null
+          main_image?: string | null
+          parking_spaces?: number | null
+          payment_frequency?: string | null
+          price?: number | null
+          price_label?: string | null
+          priority_score?: number | null
+          property_type: string
+          published_at?: string | null
+          reference_code: string
+          short_description?: string | null
+          slug: string
+          status?: string | null
+          title: string
+          toilets?: number | null
+          total_area?: number | null
+          updated_at?: string | null
+          year_built?: number | null
+        }
+        Update: {
+          amenities?: string[] | null
+          area_unit?: string | null
+          availability_status?: string | null
+          bathrooms?: number | null
+          bedrooms?: number | null
+          created_at?: string | null
+          created_by?: string | null
+          currency?: string | null
+          description?: string | null
+          featured?: boolean | null
+          features?: string[] | null
+          furnishing?: string | null
+          gallery_images?: string[] | null
+          id?: string
+          listing_type?: string
+          location?: Json | null
+          main_image?: string | null
+          parking_spaces?: number | null
+          payment_frequency?: string | null
+          price?: number | null
+          price_label?: string | null
+          priority_score?: number | null
+          property_type?: string
+          published_at?: string | null
+          reference_code?: string
+          short_description?: string | null
+          slug?: string
+          status?: string | null
+          title?: string
+          toilets?: number | null
+          total_area?: number | null
+          updated_at?: string | null
+          year_built?: number | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +373,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
