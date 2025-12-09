@@ -20,7 +20,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn, formatPropertyPrice } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
 export default function PropertyDetail() {
@@ -57,17 +57,12 @@ export default function PropertyDetail() {
     );
   }
 
-  const formatPrice = () => {
-    if (property.priceLabel === "PRICE_ON_REQUEST") return "Price on Request";
-    const price = property.price?.toLocaleString() ?? "0";
-    const frequency =
-      property.paymentFrequency === "PER_MONTH"
-        ? "/month"
-        : property.paymentFrequency === "PER_YEAR"
-        ? "/year"
-        : "";
-    return `$${price}${frequency}`;
-  };
+  const formattedPrice = formatPropertyPrice(
+    property.price,
+    property.currency,
+    property.priceLabel,
+    property.paymentFrequency
+  );
 
   const similarProperties = getPublishedProperties()
     .filter((p) => p.id !== property.id && p.propertyType === property.propertyType)
@@ -175,7 +170,7 @@ export default function PropertyDetail() {
                 {/* Price on Mobile */}
                 <div className="lg:hidden p-6 bg-card rounded-xl border border-border">
                   <div className="text-3xl font-display font-bold text-accent">
-                    {formatPrice()}
+                    {formattedPrice}
                   </div>
                   {property.priceLabel === "NEGOTIABLE" && (
                     <span className="text-sm text-muted-foreground">
@@ -319,7 +314,7 @@ export default function PropertyDetail() {
                   {/* Price Card */}
                   <div className="hidden lg:block p-6 bg-card rounded-xl border border-border shadow-soft">
                     <div className="text-3xl font-display font-bold text-accent">
-                      {formatPrice()}
+                      {formattedPrice}
                     </div>
                     {property.priceLabel === "NEGOTIABLE" && (
                       <span className="text-sm text-muted-foreground">
@@ -399,18 +394,18 @@ export default function PropertyDetail() {
 
                     <div className="mt-6 pt-6 border-t border-border space-y-3">
                       <a
-                        href="tel:+1234567890"
+                        href="tel:+2349012345678"
                         className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
                       >
                         <Phone className="h-5 w-5 text-accent" />
-                        +1 (234) 567-890
+                        +234 901 234 5678
                       </a>
                       <a
-                        href="mailto:hello@centrepoint.com"
+                        href="mailto:hello@centrepoint.ng"
                         className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
                       >
                         <Mail className="h-5 w-5 text-accent" />
-                        hello@centrepoint.com
+                        hello@centrepoint.ng
                       </a>
                     </div>
                   </div>
