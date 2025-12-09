@@ -17,6 +17,7 @@ import Dashboard from "./pages/admin/Dashboard";
 import AdminProperties from "./pages/admin/Properties";
 import PropertyEdit from "./pages/admin/PropertyEdit";
 import Leads from "./pages/admin/Leads";
+import Users from "./pages/admin/Users";
 import Analytics from "./pages/admin/Analytics";
 import Settings from "./pages/admin/Settings";
 
@@ -44,6 +45,7 @@ const App = () => (
                 <Route path="properties" element={<AdminProperties />} />
                 <Route path="properties/:id" element={<PropertyEdit />} />
                 <Route path="leads" element={<Leads />} />
+                <Route path="users" element={<Users />} />
                 <Route path="analytics" element={<Analytics />} />
                 <Route path="settings" element={<Settings />} />
               </Route>
