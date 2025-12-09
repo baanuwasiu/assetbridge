@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Search, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/hero-property.jpg";
+import heroImage from "@/assets/hero-abuja.jpg";
 
 export function HeroSection() {
   const scrollToProperties = () => {
