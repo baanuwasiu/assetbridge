@@ -177,6 +177,7 @@ export default function PropertyEdit() {
       priority_score: formData.priority_score,
       availability_status: formData.availability_status,
       main_image: formData.main_image || null,
+      gallery_images: [],
       amenities: formData.amenities,
       features: formData.features,
       location: formData.location,
