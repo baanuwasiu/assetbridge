@@ -3,6 +3,7 @@ import { NavLink } from "@/components/NavLink";
 import {
   LayoutDashboard,
   Building2,
+  MessageSquare,
   Users,
   BarChart3,
   Settings,
@@ -28,7 +29,8 @@ import { Button } from "@/components/ui/button";
 const mainNavItems = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
   { title: "Properties", url: "/admin/properties", icon: Building2 },
-  { title: "Leads", url: "/admin/leads", icon: Users },
+  { title: "Leads", url: "/admin/leads", icon: MessageSquare },
+  { title: "Users", url: "/admin/users", icon: Users },
   { title: "Analytics", url: "/admin/analytics", icon: BarChart3 }
 ];
 

@@ -20,6 +20,7 @@ const breadcrumbMap: Record<string, string> = {
   "/admin/properties": "Properties",
   "/admin/properties/new": "New Property",
   "/admin/leads": "Leads",
+  "/admin/users": "Users",
   "/admin/analytics": "Analytics",
   "/admin/settings": "Settings"
 };
