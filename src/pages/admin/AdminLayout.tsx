@@ -8,7 +8,7 @@ export default function AdminLayout() {
   return (
     <ProtectedRoute>
       <SidebarProvider>
-        <div className="flex min-h-screen w-full bg-background">
+        <div className="flex min-h-screen w-full bg-background font-admin">
           <AdminSidebar />
           <div className="flex flex-1 flex-col">
             <AdminHeader />
