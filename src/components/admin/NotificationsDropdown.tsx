@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Bell, Check, Eye, MessageSquare, Home, UserPlus, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,59 +9,18 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { formatDistanceToNow } from "date-fns";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 interface Notification {
   id: string;
   type: "lead" | "property" | "user" | "alert";
   title: string;
   message: string;
-  timestamp: Date;
+  created_at: string;
   read: boolean;
+  metadata?: Record<string, unknown>;
 }
-
-// Mock notifications - in production, these would come from the database
-const mockNotifications: Notification[] = [
-  {
-    id: "1",
-    type: "lead",
-    title: "New Lead Received",
-    message: "Chinedu Okafor inquired about Luxury Mansion in Maitama",
-    timestamp: new Date(Date.now() - 1000 * 60 * 15), // 15 mins ago
-    read: false,
-  },
-  {
-    id: "2",
-    type: "property",
-    title: "Property Published",
-    message: "Contemporary Villa in Asokoro is now live",
-    timestamp: new Date(Date.now() - 1000 * 60 * 60), // 1 hour ago
-    read: false,
-  },
-  {
-    id: "3",
-    type: "user",
-    title: "New User Registered",
-    message: "Amina Ibrahim created an account",
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 3), // 3 hours ago
-    read: false,
-  },
-  {
-    id: "4",
-    type: "lead",
-    title: "Lead Status Updated",
-    message: "Tunde Bakare moved to Contacted status",
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 5), // 5 hours ago
-    read: true,
-  },
-  {
-    id: "5",
-    type: "alert",
-    title: "Price Alert",
-    message: "3 properties have been on market for 30+ days",
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24), // 1 day ago
-    read: true,
-  },
-];
 
 const getNotificationIcon = (type: Notification["type"]) => {
   switch (type) {
@@ -94,19 +53,124 @@ const getNotificationColor = (type: Notification["type"]) => {
 };
 
 export function NotificationsDropdown() {
-  const [notifications, setNotifications] = useState(mockNotifications);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const { toast } = useToast();
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
-  const markAsRead = (id: string) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
-    );
+  // Fetch notifications from database
+  const fetchNotifications = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("notifications")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(20);
+
+      if (error) {
+        console.error("Error fetching notifications:", error);
+        return;
+      }
+
+      setNotifications(data as Notification[]);
+    } catch (error) {
+      console.error("Error fetching notifications:", error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const markAllAsRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+  // Subscribe to real-time notifications
+  useEffect(() => {
+    fetchNotifications();
+
+    const channel = supabase
+      .channel("notifications-realtime")
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "notifications",
+        },
+        (payload) => {
+          console.log("New notification received:", payload);
+          const newNotification = payload.new as Notification;
+          
+          setNotifications((prev) => [newNotification, ...prev].slice(0, 20));
+          
+          // Show toast for new notification
+          toast({
+            title: newNotification.title,
+            description: newNotification.message,
+          });
+        }
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "notifications",
+        },
+        (payload) => {
+          const updatedNotification = payload.new as Notification;
+          setNotifications((prev) =>
+            prev.map((n) =>
+              n.id === updatedNotification.id ? updatedNotification : n
+            )
+          );
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [toast]);
+
+  const markAsRead = async (id: string) => {
+    try {
+      const { error } = await supabase
+        .from("notifications")
+        .update({ read: true })
+        .eq("id", id);
+
+      if (error) {
+        console.error("Error marking notification as read:", error);
+        return;
+      }
+
+      setNotifications((prev) =>
+        prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+      );
+    } catch (error) {
+      console.error("Error marking notification as read:", error);
+    }
+  };
+
+  const markAllAsRead = async () => {
+    try {
+      const unreadIds = notifications.filter((n) => !n.read).map((n) => n.id);
+      
+      if (unreadIds.length === 0) return;
+
+      const { error } = await supabase
+        .from("notifications")
+        .update({ read: true })
+        .in("id", unreadIds);
+
+      if (error) {
+        console.error("Error marking all notifications as read:", error);
+        return;
+      }
+
+      setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    } catch (error) {
+      console.error("Error marking all notifications as read:", error);
+    }
   };
 
   return (
@@ -151,7 +215,11 @@ export function NotificationsDropdown() {
 
         {/* Notifications List */}
         <ScrollArea className="h-[320px]">
-          {notifications.length === 0 ? (
+          {isLoading ? (
+            <div className="flex items-center justify-center h-full py-8">
+              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+            </div>
+          ) : notifications.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full py-8 text-muted-foreground">
               <Bell className="h-10 w-10 mb-2 opacity-50" />
               <p className="text-sm">No notifications yet</p>
@@ -197,7 +265,7 @@ export function NotificationsDropdown() {
                         {notification.message}
                       </p>
                       <p className="text-xs text-muted-foreground/70 mt-1">
-                        {formatDistanceToNow(notification.timestamp, {
+                        {formatDistanceToNow(new Date(notification.created_at), {
                           addSuffix: true,
                         })}
                       </p>
