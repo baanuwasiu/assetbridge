@@ -17,12 +17,12 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
-    lines: ["123 Luxury Avenue, Suite 100", "New York, NY 10001"],
+    lines: ["Garki Area, Abuja - FCT", "Nigeria"],
   },
   {
     icon: Phone,
     title: "Call Us",
-    lines: ["+1 (234) 567-890", "+1 (234) 567-891"],
+    lines: ["+234 803 156 0865"],
   },
   {
     icon: Mail,
@@ -139,7 +139,7 @@ export default function Contact() {
                     Browse Properties
                   </a>
                   <a
-                    href="https://wa.me/1234567890"
+                    href="https://wa.me/2348031560865"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors"

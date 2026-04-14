@@ -107,18 +107,18 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-accent shrink-0 mt-0.5" />
                 <span className="text-sm text-primary-foreground/70">
-                  123 Luxury Avenue, Suite 100
+                  Garki Area, Abuja - FCT
                   <br />
-                  New York, NY 10001
+                  Nigeria
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-accent shrink-0" />
                 <a
-                  href="tel:+1234567890"
+                  href="tel:+2348031560865"
                   className="text-sm text-primary-foreground/70 hover:text-accent transition-colors"
                 >
-                  +1 (234) 567-890
+                  +234 803 156 0865
                 </a>
               </li>
               <li className="flex items-center gap-3">

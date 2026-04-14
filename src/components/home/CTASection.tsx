@@ -43,11 +43,11 @@ export function CTASection() {
           {/* Contact Info */}
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-8 text-primary-foreground/60">
             <a
-              href="tel:+1234567890"
+              href="tel:+2348031560865"
               className="flex items-center gap-2 hover:text-primary-foreground transition-colors"
             >
               <Phone className="h-5 w-5" />
-              +1 (234) 567-890
+              +234 803 156 0865
             </a>
             <a
               href="mailto:hello@centrepoint.com"
