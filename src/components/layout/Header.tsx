@@ -89,7 +89,7 @@ export function Header({ transparent = false }: HeaderProps) {
           {/* CTA Buttons */}
           <div className="hidden lg:flex lg:items-center lg:gap-4">
             <a
-              href="tel:+1234567890"
+              href="tel:+2348031560865"
               className={cn(
                 "flex items-center gap-2 text-sm font-medium transition-colors",
                 showSolidBg
@@ -98,7 +98,7 @@ export function Header({ transparent = false }: HeaderProps) {
               )}
             >
               <Phone className="h-4 w-4" />
-              +1 (234) 567-890
+              +234 803 156 0865
             </a>
             <Button
               variant={showSolidBg ? "gold" : "hero"}

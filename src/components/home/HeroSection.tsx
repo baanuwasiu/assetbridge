@@ -61,8 +61,8 @@ export function HeroSection() {
           <div className="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
             {[
               { value: "500+", label: "Properties" },
-              { value: "$2B+", label: "Portfolio Value" },
-              { value: "15+", label: "Countries" },
+              { value: "₦50B+", label: "Portfolio Value" },
+              { value: "15+", label: "Locations" },
             ].map((stat, index) => (
               <div
                 key={stat.label}
