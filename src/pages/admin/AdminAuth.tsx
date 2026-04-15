@@ -124,7 +124,7 @@ export default function AdminAuth() {
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
               <Building2 className="h-7 w-7 text-primary" />
             </div>
-            <CardTitle className="font-admin text-3xl tracking-tight md:text-4xl">
+            <CardTitle className="font-admin text-2xl tracking-tight">
               Access Pending
             </CardTitle>
             <CardDescription className="text-muted-foreground">
@@ -153,7 +153,7 @@ export default function AdminAuth() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
             <Building2 className="h-7 w-7 text-primary" />
           </div>
-          <CardTitle className="font-admin text-3xl tracking-tight md:text-4xl">
+          <CardTitle className="font-admin text-2xl tracking-tight">
             {isLogin ? "Admin Login" : "Create Account"}
           </CardTitle>
           <CardDescription className="text-muted-foreground">
