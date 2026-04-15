@@ -25,7 +25,7 @@ export function ProtectedRoute({ children, requireAdmin = true }: ProtectedRoute
   if (requireAdmin && !isAdmin && !isModerator) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-background">
-        <h1 className="text-2xl font-display text-foreground mb-2">Access Denied</h1>
+        <h1 className="text-2xl font-admin text-foreground mb-2">Access Denied</h1>
         <p className="text-muted-foreground">You don't have permission to access this area.</p>
       </div>
     );

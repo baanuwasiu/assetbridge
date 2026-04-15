@@ -5,7 +5,7 @@ export default function Analytics() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-display font-semibold text-foreground">Analytics</h1>
+        <h1 className="text-2xl font-admin font-semibold text-foreground">Analytics</h1>
         <p className="text-muted-foreground">Track performance and insights</p>
       </div>
 
@@ -16,7 +16,7 @@ export default function Analytics() {
             <Eye className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-display font-semibold">45,231</div>
+            <div className="text-2xl font-admin font-semibold">45,231</div>
             <p className="text-xs text-green-600 mt-1">+12.5% from last month</p>
           </CardContent>
         </Card>
@@ -27,7 +27,7 @@ export default function Analytics() {
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-display font-semibold">12,543</div>
+            <div className="text-2xl font-admin font-semibold">12,543</div>
             <p className="text-xs text-green-600 mt-1">+8.2% from last month</p>
           </CardContent>
         </Card>
@@ -38,7 +38,7 @@ export default function Analytics() {
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-display font-semibold">3.2%</div>
+            <div className="text-2xl font-admin font-semibold">3.2%</div>
             <p className="text-xs text-green-600 mt-1">+0.4% from last month</p>
           </CardContent>
         </Card>
@@ -49,7 +49,7 @@ export default function Analytics() {
             <BarChart3 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-display font-semibold">4m 32s</div>
+            <div className="text-2xl font-admin font-semibold">4m 32s</div>
             <p className="text-xs text-green-600 mt-1">+15s from last month</p>
           </CardContent>
         </Card>

@@ -28,7 +28,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-display font-semibold text-foreground">Dashboard</h1>
+        <h1 className="text-2xl font-admin font-semibold text-foreground">Dashboard</h1>
         <p className="text-muted-foreground">Welcome back. Here's an overview of your listings.</p>
       </div>
 

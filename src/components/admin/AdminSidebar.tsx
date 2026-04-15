@@ -69,7 +69,7 @@ export function AdminSidebar() {
               <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
                 <Building2 className="h-4 w-4 text-primary" />
               </div>
-              <span className="font-display text-lg text-sidebar-foreground">
+              <span className="font-admin text-lg text-sidebar-foreground">
                 CentrePoint
               </span>
             </div>
