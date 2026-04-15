@@ -26,15 +26,25 @@ export default function AdminAuth() {
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   
-  const { signIn, signUp, user, isAdmin, isModerator, loading } = useAuth();
+  const { signIn, signUp, signOut, user, isAdmin, isModerator, loading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const hasAdminAccess = isAdmin || isModerator;
+  const authenticatedWithoutAccess = !loading && user && !hasAdminAccess;
 
   useEffect(() => {
-    if (!loading && user && (isAdmin || isModerator)) {
-      navigate("/admin");
+    if (!loading && user && hasAdminAccess) {
+      navigate("/admin", { replace: true });
     }
-  }, [user, isAdmin, isModerator, loading, navigate]);
+  }, [user, hasAdminAccess, loading, navigate]);
+
+  const handleSignOut = async () => {
+    await signOut();
+    toast({
+      title: "Signed out",
+      description: "Sign in with an account that has admin access."
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,8 +73,8 @@ export default function AdminAuth() {
           });
         } else {
           toast({
-            title: "Welcome back",
-            description: "You have successfully logged in."
+            title: "Sign-in successful",
+            description: "Checking your admin access now."
           });
         }
       } else {
@@ -106,6 +116,36 @@ export default function AdminAuth() {
     );
   }
 
+  if (authenticatedWithoutAccess) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-muted/30 p-4">
+        <Card className="w-full max-w-md border-border/50 shadow-xl">
+          <CardHeader className="text-center pb-2">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+              <Building2 className="h-7 w-7 text-primary" />
+            </div>
+            <CardTitle className="font-admin text-3xl tracking-tight md:text-4xl">
+              Access Pending
+            </CardTitle>
+            <CardDescription className="text-muted-foreground">
+              {user.email
+                ? `${user.email} is signed in, but this account is not assigned to the admin dashboard yet.`
+                : "This account is signed in, but it is not assigned to the admin dashboard yet."}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4 text-center">
+            <p className="text-sm text-muted-foreground">
+              To continue, assign this user an <span className="font-medium text-foreground">admin</span> or <span className="font-medium text-foreground">moderator</span> role.
+            </p>
+            <Button type="button" className="w-full" variant="gold" onClick={handleSignOut}>
+              Sign Out
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-muted/30 p-4">
       <Card className="w-full max-w-md border-border/50 shadow-xl">
@@ -113,7 +153,7 @@ export default function AdminAuth() {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
             <Building2 className="h-7 w-7 text-primary" />
           </div>
-          <CardTitle className="font-display text-2xl">
+          <CardTitle className="font-admin text-3xl tracking-tight md:text-4xl">
             {isLogin ? "Admin Login" : "Create Account"}
           </CardTitle>
           <CardDescription className="text-muted-foreground">
