@@ -101,7 +101,7 @@ export default function Users() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-display font-semibold text-foreground flex items-center gap-2">
+          <h1 className="text-2xl font-admin font-semibold text-foreground flex items-center gap-2">
             <UsersIcon className="h-6 w-6" />
             User Management
           </h1>
@@ -123,7 +123,7 @@ export default function Users() {
             </DialogTrigger>
             <DialogContent className="sm:max-w-md">
               <DialogHeader>
-                <DialogTitle className="font-display">Add New User</DialogTitle>
+                <DialogTitle className="font-admin">Add New User</DialogTitle>
                 <DialogDescription>
                   Create a new user account with specified role
                 </DialogDescription>

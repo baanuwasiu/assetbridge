@@ -19,7 +19,7 @@ function StatCard({ title, value, description, icon: Icon, trend }: StatCardProp
         <Icon className="h-4 w-4 text-muted-foreground" />
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-display font-semibold">{value}</div>
+        <div className="text-2xl font-admin font-semibold">{value}</div>
         <div className="flex items-center gap-2 mt-1">
           {trend && (
             <span className={`text-xs font-medium ${trend.isPositive ? "text-green-600" : "text-red-600"}`}>
