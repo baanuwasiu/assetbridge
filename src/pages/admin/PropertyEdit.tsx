@@ -17,6 +17,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Loader2, ArrowLeft, Save } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { PropertyMediaUpload } from "@/components/admin/PropertyMediaUpload";
 
 const listingTypes = ["FOR_SALE", "FOR_RENT", "LEASE", "OFF_PLAN"];
 const propertyTypes = ["APARTMENT", "HOUSE", "DUPLEX", "PENTHOUSE", "LAND", "COMMERCIAL", "OFFICE", "RETAIL", "WAREHOUSE", "MIXED_USE", "OTHER"];
@@ -67,6 +68,7 @@ export default function PropertyEdit() {
     priority_score: 0,
     availability_status: "AVAILABLE",
     main_image: "",
+    gallery_images: [] as string[],
     amenities: [] as string[],
     features: [] as string[],
     location: {
@@ -105,6 +107,7 @@ export default function PropertyEdit() {
         priority_score: property.priority_score || 0,
         availability_status: property.availability_status || "AVAILABLE",
         main_image: property.main_image || "",
+        gallery_images: property.gallery_images || [],
         amenities: property.amenities || [],
         features: property.features || [],
         location: (property.location as typeof formData.location) || {
@@ -177,7 +180,7 @@ export default function PropertyEdit() {
       priority_score: formData.priority_score,
       availability_status: formData.availability_status,
       main_image: formData.main_image || null,
-      gallery_images: [],
+      gallery_images: formData.gallery_images,
       amenities: formData.amenities,
       features: formData.features,
       location: formData.location,
@@ -681,34 +684,16 @@ export default function PropertyEdit() {
             <Card className="border-border/50">
               <CardHeader>
                 <CardTitle>Media</CardTitle>
-                <CardDescription>Property images and media</CardDescription>
+                <CardDescription>Upload property images and videos. The first image will be set as the main image.</CardDescription>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="main_image">Main Image URL</Label>
-                  <Input
-                    id="main_image"
-                    value={formData.main_image}
-                    onChange={(e) => setFormData(prev => ({ ...prev, main_image: e.target.value }))}
-                    placeholder="https://example.com/image.jpg"
-                  />
-                  <p className="text-sm text-muted-foreground">
-                    Enter the URL of the main property image. File upload coming soon.
-                  </p>
-                </div>
-                {formData.main_image && (
-                  <div className="mt-4">
-                    <p className="text-sm text-muted-foreground mb-2">Preview:</p>
-                    <img
-                      src={formData.main_image}
-                      alt="Property preview"
-                      className="max-w-md rounded-lg border border-border"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).style.display = "none";
-                      }}
-                    />
-                  </div>
-                )}
+              <CardContent>
+                <PropertyMediaUpload
+                  propertyId={isNew ? crypto.randomUUID() : id!}
+                  mainImage={formData.main_image}
+                  galleryImages={formData.gallery_images}
+                  onMainImageChange={(url) => setFormData(prev => ({ ...prev, main_image: url }))}
+                  onGalleryImagesChange={(urls) => setFormData(prev => ({ ...prev, gallery_images: urls }))}
+                />
               </CardContent>
             </Card>
           </TabsContent>
