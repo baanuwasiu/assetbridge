@@ -99,7 +99,9 @@ export function AdminSidebar() {
                       to={item.url}
                       end={item.url === "/admin"}
                       onClick={handleNavClick}
-                      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ${
+                      className={`flex items-center rounded-lg py-2.5 transition-colors ${
+                        collapsed ? "justify-center px-0" : "gap-3 px-3"
+                      } ${
                         isActive(item.url)
                           ? "bg-sidebar-accent text-sidebar-primary font-medium"
                           : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
@@ -128,7 +130,9 @@ export function AdminSidebar() {
                     <NavLink
                       to={item.url}
                       onClick={handleNavClick}
-                      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ${
+                      className={`flex items-center rounded-lg py-2.5 transition-colors ${
+                        collapsed ? "justify-center px-0" : "gap-3 px-3"
+                      } ${
                         isActive(item.url)
                           ? "bg-sidebar-accent text-sidebar-primary font-medium"
                           : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
@@ -152,7 +156,9 @@ export function AdminSidebar() {
             <SidebarMenuButton asChild>
               <button
                 onClick={signOut}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sidebar-foreground/70 transition-colors hover:bg-destructive/10 hover:text-destructive"
+                className={`flex w-full items-center rounded-lg py-2.5 text-sidebar-foreground/70 transition-colors hover:bg-destructive/10 hover:text-destructive ${
+                  collapsed ? "justify-center px-0" : "gap-3 px-3"
+                }`}
               >
                 <LogOut className="h-5 w-5 shrink-0" />
                 {!collapsed && <span>Sign Out</span>}

@@ -135,6 +135,12 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
   }
+
+  /* Admin portal uses DM Sans for all headings */
+  .font-admin h1, .font-admin h2, .font-admin h3,
+  .font-admin h4, .font-admin h5, .font-admin h6 {
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
 }
 
 @layer components {

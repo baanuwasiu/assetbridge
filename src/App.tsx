@@ -14,6 +14,7 @@ import Contact from "./pages/Contact";
 import Install from "./pages/Install";
 import NotFound from "./pages/NotFound";
 import AdminAuth from "./pages/admin/AdminAuth";
+import ResetPassword from "./pages/admin/ResetPassword";
 import AdminLayout from "./pages/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
 import AdminProperties from "./pages/admin/Properties";
@@ -44,6 +45,7 @@ const App = () => (
               
               {/* Admin Routes */}
               <Route path="/admin/auth" element={<AdminAuth />} />
+              <Route path="/admin/reset-password" element={<ResetPassword />} />
               <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<Dashboard />} />
                 <Route path="properties" element={<AdminProperties />} />
