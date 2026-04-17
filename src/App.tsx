@@ -6,10 +6,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider } from "@/hooks/useAuth";
 import { InstallBanner } from "@/components/pwa/InstallBanner";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import Properties from "./pages/Properties";
 import PropertyDetail from "./pages/PropertyDetail";
 import About from "./pages/About";
+import Team from "./pages/Team";
+import Careers from "./pages/Careers";
 import Contact from "./pages/Contact";
 import Install from "./pages/Install";
 import NotFound from "./pages/NotFound";
@@ -23,6 +26,8 @@ import Leads from "./pages/admin/Leads";
 import Users from "./pages/admin/Users";
 import Analytics from "./pages/admin/Analytics";
 import Settings from "./pages/admin/Settings";
+import AdminTeam from "./pages/admin/AdminTeam";
+import AdminCareers from "./pages/admin/AdminCareers";
 
 const queryClient = new QueryClient();
 
@@ -35,11 +40,14 @@ const App = () => (
           <Sonner />
           <InstallBanner />
           <BrowserRouter>
+            <ScrollToTop />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/properties" element={<Properties />} />
               <Route path="/properties/:slug" element={<PropertyDetail />} />
               <Route path="/about" element={<About />} />
+              <Route path="/team" element={<Team />} />
+              <Route path="/careers" element={<Careers />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/install" element={<Install />} />
               
@@ -52,6 +60,8 @@ const App = () => (
                 <Route path="properties/:id" element={<PropertyEdit />} />
                 <Route path="leads" element={<Leads />} />
                 <Route path="users" element={<Users />} />
+                <Route path="team" element={<AdminTeam />} />
+                <Route path="careers" element={<AdminCareers />} />
                 <Route path="analytics" element={<Analytics />} />
                 <Route path="settings" element={<Settings />} />
               </Route>

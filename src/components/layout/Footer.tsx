@@ -4,8 +4,8 @@ import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Twitter } from "luc
 const navigation = {
   company: [
     { name: "About Us", href: "/about" },
-    { name: "Our Team", href: "/about" },
-    { name: "Careers", href: "/contact" },
+    { name: "Our Team", href: "/team" },
+    { name: "Careers", href: "/careers" },
     { name: "Contact", href: "/contact" },
   ],
   properties: [

@@ -8,7 +8,9 @@ import {
   BarChart3,
   Settings,
   LogOut,
-  ChevronLeft
+  ChevronLeft,
+  UserSquare2,
+  Briefcase
 } from "lucide-react";
 import {
   Sidebar,
@@ -31,6 +33,8 @@ const mainNavItems = [
   { title: "Properties", url: "/admin/properties", icon: Building2 },
   { title: "Leads", url: "/admin/leads", icon: MessageSquare },
   { title: "Users", url: "/admin/users", icon: Users },
+  { title: "Team", url: "/admin/team", icon: UserSquare2 },
+  { title: "Careers", url: "/admin/careers", icon: Briefcase },
   { title: "Analytics", url: "/admin/analytics", icon: BarChart3 }
 ];
 
