@@ -296,14 +296,22 @@ export default function Contact() {
 
       {/* Map Section */}
       <section className="h-96 bg-secondary relative">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center">
-            <MapPin className="h-12 w-12 text-accent mx-auto mb-4" />
-            <p className="text-muted-foreground">
-              Map integration available with Lovable Cloud
-            </p>
-          </div>
-        </div>
+        <iframe
+          title="CentrePoint office location — Garki, Abuja"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=7.475%2C9.020%2C7.515%2C9.050&layer=mapnik&marker=9.0350%2C7.4951"
+          className="absolute inset-0 w-full h-full border-0"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+        <a
+          href="https://www.openstreetmap.org/?mlat=9.0350&mlon=7.4951#map=15/9.0350/7.4951"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute bottom-4 right-4 bg-card/95 backdrop-blur px-4 py-2 rounded-lg shadow-soft text-sm font-medium text-foreground hover:text-accent transition-colors flex items-center gap-2"
+        >
+          <MapPin className="h-4 w-4 text-accent" />
+          Open in Maps
+        </a>
       </section>
 
       <Footer />
