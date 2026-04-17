@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      job_openings: {
+        Row: {
+          active: boolean
+          application_email: string
+          closes_at: string | null
+          created_at: string
+          department: string | null
+          description: string
+          employment_type: string
+          id: string
+          location: string
+          posted_at: string
+          requirements: string[] | null
+          responsibilities: string[] | null
+          salary_range: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          application_email?: string
+          closes_at?: string | null
+          created_at?: string
+          department?: string | null
+          description: string
+          employment_type?: string
+          id?: string
+          location?: string
+          posted_at?: string
+          requirements?: string[] | null
+          responsibilities?: string[] | null
+          salary_range?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          application_email?: string
+          closes_at?: string | null
+          created_at?: string
+          department?: string | null
+          description?: string
+          employment_type?: string
+          id?: string
+          location?: string
+          posted_at?: string
+          requirements?: string[] | null
+          responsibilities?: string[] | null
+          salary_range?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           assigned_to_user_id: string | null
@@ -268,6 +322,54 @@ export type Database = {
           id?: string
           p256dh?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      team_members: {
+        Row: {
+          active: boolean
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          linkedin_url: string | null
+          phone: string | null
+          role: string
+          sort_order: number
+          twitter_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          email?: string | null
+          full_name: string
+          id?: string
+          linkedin_url?: string | null
+          phone?: string | null
+          role: string
+          sort_order?: number
+          twitter_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          linkedin_url?: string | null
+          phone?: string | null
+          role?: string
+          sort_order?: number
+          twitter_url?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
