@@ -55,7 +55,7 @@ export function Header({ transparent = false }: HeaderProps) {
             <span
               className={cn(
                 "text-2xl font-display font-bold tracking-tight transition-colors duration-300",
-                showSolidBg ? "text-primary" : "text-primary-foreground"
+                showSolidBg ? "text-primary" : "text-white"
               )}
             >
               Centre<span className="text-accent">Point</span>
@@ -72,11 +72,11 @@ export function Header({ transparent = false }: HeaderProps) {
                   "relative text-sm font-medium transition-colors duration-200",
                   showSolidBg
                     ? "text-muted-foreground hover:text-foreground"
-                    : "text-primary-foreground/90 hover:text-primary-foreground",
+                    : "text-white/90 hover:text-white",
                   isActive(item.href) &&
                     (showSolidBg
                       ? "text-foreground"
-                      : "text-primary-foreground"),
+                      : "text-white"),
                   "after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full",
                   isActive(item.href) && "after:w-full"
                 )}
@@ -94,7 +94,7 @@ export function Header({ transparent = false }: HeaderProps) {
                 "flex items-center gap-2 text-sm font-medium transition-colors",
                 showSolidBg
                   ? "text-muted-foreground hover:text-foreground"
-                  : "text-primary-foreground/90 hover:text-primary-foreground"
+                  : "text-white/90 hover:text-white"
               )}
             >
               <Phone className="h-4 w-4" />
@@ -119,14 +119,14 @@ export function Header({ transparent = false }: HeaderProps) {
               <X
                 className={cn(
                   "h-6 w-6 transition-colors duration-300",
-                  showSolidBg ? "text-foreground" : "text-primary-foreground"
+                  showSolidBg ? "text-foreground" : "text-white"
                 )}
               />
             ) : (
               <Menu
                 className={cn(
                   "h-6 w-6 transition-colors duration-300",
-                  showSolidBg ? "text-foreground" : "text-primary-foreground"
+                  showSolidBg ? "text-foreground" : "text-white"
                 )}
               />
             )}
