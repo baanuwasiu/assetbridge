@@ -238,25 +238,46 @@ export function UsersTable({ users, isLoading }: UsersTableProps) {
                         onValueChange={(value) => handleRoleChange(user.user_id, value)}
                         disabled={isCurrentUser}
                       >
-                        <SelectTrigger className="w-32 h-8">
-                          <SelectValue>{getRoleBadge(user.role)}</SelectValue>
+                        <SelectTrigger className="w-44 h-9 hover:bg-muted hover:border-accent transition-colors">
+                          <SelectValue>
+                            <div className="flex items-center gap-2">
+                              {user.role === "admin" && (
+                                <>
+                                  <ShieldCheck className="h-4 w-4 text-red-500 shrink-0" />
+                                  <span>Admin</span>
+                                </>
+                              )}
+                              {user.role === "moderator" && (
+                                <>
+                                  <Shield className="h-4 w-4 text-blue-500 shrink-0" />
+                                  <span>Moderator</span>
+                                </>
+                              )}
+                              {!user.role && (
+                                <>
+                                  <User className="h-4 w-4 text-muted-foreground shrink-0" />
+                                  <span>User</span>
+                                </>
+                              )}
+                            </div>
+                          </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
                           <SelectItem value="admin">
                             <div className="flex items-center gap-2">
-                              <ShieldCheck className="h-3 w-3 text-red-500" />
+                              <ShieldCheck className="h-4 w-4 text-red-500" />
                               Admin
                             </div>
                           </SelectItem>
                           <SelectItem value="moderator">
                             <div className="flex items-center gap-2">
-                              <Shield className="h-3 w-3 text-blue-500" />
+                              <Shield className="h-4 w-4 text-blue-500" />
                               Moderator
                             </div>
                           </SelectItem>
                           <SelectItem value="user">
                             <div className="flex items-center gap-2">
-                              <User className="h-3 w-3" />
+                              <User className="h-4 w-4" />
                               User
                             </div>
                           </SelectItem>
