@@ -58,7 +58,7 @@ export function Header({ transparent = false }: HeaderProps) {
                 showSolidBg ? "text-primary" : "text-white"
               )}
             >
-              Centre<span className="text-accent">Point</span>
+              Asset<span className="text-accent">Bridge</span>
             </span>
           </Link>
 

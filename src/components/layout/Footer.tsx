@@ -37,7 +37,7 @@ export function Footer() {
           <div className="lg:col-span-1">
             <Link to="/" className="inline-block">
               <span className="text-2xl font-display font-bold tracking-tight">
-                Centre<span className="text-accent">Point</span>
+                Asset<span className="text-accent">Bridge</span>
               </span>
             </Link>
             <p className="mt-4 text-sm text-primary-foreground/70 leading-relaxed">
