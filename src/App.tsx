@@ -28,6 +28,13 @@ import Analytics from "./pages/admin/Analytics";
 import Settings from "./pages/admin/Settings";
 import AdminTeam from "./pages/admin/AdminTeam";
 import AdminCareers from "./pages/admin/AdminCareers";
+import AccountingOverview from "./pages/admin/accounting/AccountingOverview";
+import AccountingTransactions from "./pages/admin/accounting/Transactions";
+import AccountingInvoices from "./pages/admin/accounting/Invoices";
+import AccountingEstimates from "./pages/admin/accounting/Estimates";
+import AccountingBills from "./pages/admin/accounting/Bills";
+import AccountingProjects from "./pages/admin/accounting/Projects";
+import AccountingReports from "./pages/admin/accounting/Reports";
 
 const queryClient = new QueryClient();
 
@@ -64,6 +71,13 @@ const App = () => (
                 <Route path="careers" element={<AdminCareers />} />
                 <Route path="analytics" element={<Analytics />} />
                 <Route path="settings" element={<Settings />} />
+                <Route path="accounting" element={<AccountingOverview />} />
+                <Route path="accounting/transactions" element={<AccountingTransactions />} />
+                <Route path="accounting/invoices" element={<AccountingInvoices />} />
+                <Route path="accounting/estimates" element={<AccountingEstimates />} />
+                <Route path="accounting/bills" element={<AccountingBills />} />
+                <Route path="accounting/projects" element={<AccountingProjects />} />
+                <Route path="accounting/reports" element={<AccountingReports />} />
               </Route>
               
               <Route path="*" element={<NotFound />} />

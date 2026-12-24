@@ -140,7 +140,7 @@ export default function AdminAuth() {
             <form onSubmit={handleLogin} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="admin@centrepoint.com" className="bg-background" />
+                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="admin@assetbridge.com" className="bg-background" />
                 {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
               </div>
               <div className="space-y-2">
@@ -162,7 +162,7 @@ export default function AdminAuth() {
             <form onSubmit={handleForgotPassword} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="reset-email">Email</Label>
-                <Input id="reset-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="admin@centrepoint.com" className="bg-background" />
+                <Input id="reset-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="admin@assetbridge.com" className="bg-background" />
                 {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
               </div>
               <Button type="submit" className="w-full" variant="gold" disabled={isLoading}>

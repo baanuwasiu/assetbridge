@@ -22,7 +22,7 @@ export default function Install() {
               <Smartphone className="w-12 h-12 text-primary-foreground" />
             </div>
             <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Install CentrePoint App
+              Install AssetBridge App
             </h1>
             <p className="text-lg text-muted-foreground">
               Get the full mobile experience with our installable app. Access your dashboard anywhere, even offline.
@@ -39,7 +39,7 @@ export default function Install() {
                 App Installed Successfully!
               </h2>
               <p className="text-muted-foreground">
-                CentrePoint is now installed on your device. You can access it from your home screen.
+                AssetBridge is now installed on your device. You can access it from your home screen.
               </p>
             </div>
           ) : isInstallable ? (
@@ -48,7 +48,7 @@ export default function Install() {
                 Ready to Install
               </h2>
               <p className="text-muted-foreground mb-6">
-                Click the button below to install CentrePoint on your device.
+                Click the button below to install AssetBridge on your device.
               </p>
               <Button
                 size="lg"
@@ -68,7 +68,7 @@ export default function Install() {
               {isIOS ? (
                 <div className="text-left space-y-4">
                   <p className="text-muted-foreground">
-                    To install CentrePoint on your iPhone or iPad:
+                    To install AssetBridge on your iPhone or iPad:
                   </p>
                   <ol className="space-y-3">
                     <li className="flex items-start gap-3">
@@ -103,7 +103,7 @@ export default function Install() {
               ) : isAndroid ? (
                 <div className="text-left space-y-4">
                   <p className="text-muted-foreground">
-                    To install CentrePoint on your Android device:
+                    To install AssetBridge on your Android device:
                   </p>
                   <ol className="space-y-3">
                     <li className="flex items-start gap-3">
@@ -137,7 +137,7 @@ export default function Install() {
                 </div>
               ) : (
                 <p className="text-muted-foreground">
-                  Visit this page on your mobile device to install CentrePoint as an app.
+                  Visit this page on your mobile device to install AssetBridge as an app.
                 </p>
               )}
             </div>

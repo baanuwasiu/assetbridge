@@ -44,7 +44,7 @@ CREATE TABLE public.job_openings (
   responsibilities TEXT[] DEFAULT '{}'::text[],
   requirements TEXT[] DEFAULT '{}'::text[],
   salary_range TEXT,
-  application_email TEXT NOT NULL DEFAULT 'careers@centrepoint.com',
+  application_email TEXT NOT NULL DEFAULT 'careers@assetbridge.com',
   active BOOLEAN NOT NULL DEFAULT true,
   posted_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   closes_at TIMESTAMPTZ,
@@ -72,9 +72,9 @@ FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();
 
 -- Seed team members with industry-standard real estate roles
 INSERT INTO public.team_members (full_name, role, bio, avatar_url, email, sort_order) VALUES
-('Adebayo Okonkwo', 'Chief Executive Officer', 'Over 20 years of experience in luxury real estate across West Africa, Adebayo leads CentrePoint with a vision for excellence and integrity.', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop', 'adebayo@centrepoint.com', 1),
-('Ngozi Adeleke', 'Head of Sales', 'A seasoned sales strategist who has closed over ₦50 billion in property transactions, specializing in high-net-worth client portfolios.', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop', 'ngozi@centrepoint.com', 2),
-('Ibrahim Suleiman', 'Director of Operations', 'Ensures seamless service delivery across all CentrePoint touchpoints, with a background in luxury hospitality and property management.', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop', 'ibrahim@centrepoint.com', 3),
-('Funmi Bello', 'Head of Marketing', 'Award-winning marketer crafting compelling property stories that connect discerning buyers with their dream homes.', 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop', 'funmi@centrepoint.com', 4),
-('Chinedu Eze', 'Senior Property Consultant', 'Specializing in commercial and investment properties across Abuja''s most prestigious neighborhoods.', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop', 'chinedu@centrepoint.com', 5),
-('Aisha Mohammed', 'Senior Property Consultant', 'Expert in luxury residential properties in Maitama, Asokoro, and Garki districts.', 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop', 'aisha@centrepoint.com', 6);
+('Adebayo Okonkwo', 'Chief Executive Officer', 'Over 20 years of experience in luxury real estate across West Africa, Adebayo leads AssetBridge with a vision for excellence and integrity.', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop', 'adebayo@assetbridge.com', 1),
+('Ngozi Adeleke', 'Head of Sales', 'A seasoned sales strategist who has closed over ₦50 billion in property transactions, specializing in high-net-worth client portfolios.', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop', 'ngozi@assetbridge.com', 2),
+('Ibrahim Suleiman', 'Director of Operations', 'Ensures seamless service delivery across all AssetBridge touchpoints, with a background in luxury hospitality and property management.', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop', 'ibrahim@assetbridge.com', 3),
+('Funmi Bello', 'Head of Marketing', 'Award-winning marketer crafting compelling property stories that connect discerning buyers with their dream homes.', 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop', 'funmi@assetbridge.com', 4),
+('Chinedu Eze', 'Senior Property Consultant', 'Specializing in commercial and investment properties across Abuja''s most prestigious neighborhoods.', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop', 'chinedu@assetbridge.com', 5),
+('Aisha Mohammed', 'Senior Property Consultant', 'Expert in luxury residential properties in Maitama, Asokoro, and Garki districts.', 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop', 'aisha@assetbridge.com', 6);

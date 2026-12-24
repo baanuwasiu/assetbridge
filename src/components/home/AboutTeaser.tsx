@@ -67,7 +67,7 @@ export function AboutTeaser() {
               Your Trusted Partner in Luxury Real Estate
             </h2>
             <p className="mt-6 text-muted-foreground leading-relaxed">
-              CentrePoint brings together decades of expertise in the luxury
+              AssetBridge brings together decades of expertise in the luxury
               property market. Our team of specialists is dedicated to finding
               you exceptional properties that match your unique lifestyle and
               investment goals.

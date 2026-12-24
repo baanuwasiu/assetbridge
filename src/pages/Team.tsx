@@ -30,7 +30,7 @@ export default function Team() {
               Our Team
             </span>
             <h1 className="mt-2 font-display text-4xl sm:text-5xl font-bold text-foreground">
-              The People Behind CentrePoint
+              The People Behind AssetBridge
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
               Meet the dedicated professionals committed to delivering an

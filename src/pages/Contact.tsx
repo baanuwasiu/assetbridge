@@ -27,7 +27,7 @@ const contactInfo = [
   {
     icon: Mail,
     title: "Email Us",
-    lines: ["hello@centrepoint.com", "sales@centrepoint.com"],
+    lines: ["hello@assetbridge.com", "sales@assetbridge.com"],
   },
   {
     icon: Clock,
@@ -297,7 +297,7 @@ export default function Contact() {
       {/* Map Section */}
       <section className="h-96 bg-secondary relative">
         <iframe
-          title="CentrePoint office location — Garki, Abuja"
+          title="AssetBridge office location — Garki, Abuja"
           src="https://www.openstreetmap.org/export/embed.html?bbox=7.475%2C9.020%2C7.515%2C9.050&layer=mapnik&marker=9.0350%2C7.4951"
           className="absolute inset-0 w-full h-full border-0"
           loading="lazy"

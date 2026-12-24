@@ -43,7 +43,7 @@ const empty = {
   responsibilities: "",
   requirements: "",
   salary_range: "",
-  application_email: "careers@centrepoint.com",
+  application_email: "careers@assetbridge.com",
   active: true,
   closes_at: "",
 };

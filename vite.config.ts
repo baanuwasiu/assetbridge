@@ -17,9 +17,9 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico", "apple-touch-icon.png", "mask-icon.svg"],
       manifest: {
-        name: "CentrePoint | Luxury Real Estate",
-        short_name: "CentrePoint",
-        description: "Discover exceptional properties with CentrePoint. Luxury real estate management and discovery.",
+        name: "AssetBridge | Luxury Real Estate",
+        short_name: "AssetBridge",
+        description: "Discover exceptional properties with AssetBridge. Luxury real estate management and discovery.",
         theme_color: "#1a1a2e",
         background_color: "#0f0f1a",
         display: "standalone",

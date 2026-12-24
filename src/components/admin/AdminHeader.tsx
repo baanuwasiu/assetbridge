@@ -23,7 +23,14 @@ const breadcrumbMap: Record<string, string> = {
   "/admin/leads": "Leads",
   "/admin/users": "Users",
   "/admin/analytics": "Analytics",
-  "/admin/settings": "Settings"
+  "/admin/settings": "Settings",
+  "/admin/accounting": "Accounting",
+  "/admin/accounting/transactions": "Transactions",
+  "/admin/accounting/invoices": "Invoices",
+  "/admin/accounting/estimates": "Estimates",
+  "/admin/accounting/bills": "Bills",
+  "/admin/accounting/projects": "Projects",
+  "/admin/accounting/reports": "Reports"
 };
 
 export function AdminHeader() {

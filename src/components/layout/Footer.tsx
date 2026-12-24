@@ -41,7 +41,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 text-sm text-primary-foreground/70 leading-relaxed">
-              Discover exceptional properties with CentrePoint. We specialize in
+              Discover exceptional properties with AssetBridge. We specialize in
               luxury real estate, offering curated selections of premium homes
               and investment opportunities worldwide.
             </p>
@@ -124,10 +124,10 @@ export function Footer() {
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-accent shrink-0" />
                 <a
-                  href="mailto:hello@centrepoint.com"
+                  href="mailto:hello@assetbridge.com"
                   className="text-sm text-primary-foreground/70 hover:text-accent transition-colors"
                 >
-                  hello@centrepoint.com
+                  hello@assetbridge.com
                 </a>
               </li>
             </ul>
@@ -138,7 +138,7 @@ export function Footer() {
         <div className="mt-12 pt-8 border-t border-primary-foreground/10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-primary-foreground/50">
-              © {new Date().getFullYear()} CentrePoint. All rights reserved.
+              © {new Date().getFullYear()} AssetBridge. All rights reserved.
             </p>
             <div className="flex gap-6">
               {navigation.legal.map((item) => (

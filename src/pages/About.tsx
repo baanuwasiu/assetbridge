@@ -54,7 +54,7 @@ export default function About() {
               Redefining Luxury Real Estate
             </h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              CentrePoint is a premier luxury real estate agency dedicated to
+              AssetBridge is a premier luxury real estate agency dedicated to
               connecting discerning clients with exceptional properties
               worldwide. With over two decades of experience, we've established
               ourselves as trusted advisors in the global property market.
@@ -95,7 +95,7 @@ export default function About() {
               <div className="aspect-[4/5] rounded-xl overflow-hidden">
                 <img
                   src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800"
-                  alt="CentrePoint office"
+                  alt="AssetBridge office"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -117,7 +117,7 @@ export default function About() {
               <div className="mt-6 space-y-4 text-muted-foreground leading-relaxed">
                 <p>
                   Founded with a vision to transform the luxury real estate
-                  experience, CentrePoint has grown from a boutique agency to an
+                  experience, AssetBridge has grown from a boutique agency to an
                   internationally recognized name in premium property services.
                 </p>
                 <p>

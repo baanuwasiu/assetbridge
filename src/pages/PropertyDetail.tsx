@@ -401,11 +401,11 @@ export default function PropertyDetail() {
                         +234 901 234 5678
                       </a>
                       <a
-                        href="mailto:hello@centrepoint.ng"
+                        href="mailto:hello@assetbridge.ng"
                         className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
                       >
                         <Mail className="h-5 w-5 text-accent" />
-                        hello@centrepoint.ng
+                        hello@assetbridge.ng
                       </a>
                     </div>
                   </div>

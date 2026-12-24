@@ -33,7 +33,7 @@ export function CTASection() {
               </Link>
             </Button>
             <Button variant="hero-outline" size="xl" asChild>
-              <a href="mailto:hello@centrepoint.com">
+              <a href="mailto:hello@assetbridge.com">
                 <Mail className="h-5 w-5 mr-2" />
                 Email Us
               </a>
@@ -50,11 +50,11 @@ export function CTASection() {
               +234 803 156 0865
             </a>
             <a
-              href="mailto:hello@centrepoint.com"
+              href="mailto:hello@assetbridge.com"
               className="flex items-center gap-2 hover:text-primary-foreground transition-colors"
             >
               <Mail className="h-5 w-5" />
-              hello@centrepoint.com
+              hello@assetbridge.com
             </a>
           </div>
         </div>

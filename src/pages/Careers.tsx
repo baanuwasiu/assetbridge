@@ -31,7 +31,7 @@ export default function Careers() {
               Build Your Career With Us
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              At CentrePoint, we cultivate talent and reward excellence. Explore
+              At AssetBridge, we cultivate talent and reward excellence. Explore
               opportunities to grow with Nigeria's leading luxury real estate
               firm.
             </p>
@@ -198,7 +198,7 @@ export default function Careers() {
                 always interested in connecting with exceptional talent.
               </p>
               <Button asChild variant="outline" className="mt-6">
-                <a href="mailto:careers@centrepoint.com">
+                <a href="mailto:careers@assetbridge.com">
                   <Mail className="h-4 w-4 mr-2" /> Send Us Your CV
                 </a>
               </Button>
