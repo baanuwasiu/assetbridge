@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth, DEMO_AUTH } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,8 +11,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
 
 const loginSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  password: z.string().min(6, "Password must be at least 6 characters")
+  email: z.string().min(1, "ID is required"),
+  password: z.string().min(1, "Password is required")
 });
 
 export default function AdminAuth() {
@@ -67,6 +67,11 @@ export default function AdminAuth() {
     e.preventDefault();
     if (!email) {
       setErrors({ email: "Please enter your email address" });
+      return;
+    }
+    if (DEMO_AUTH) {
+      toast({ title: "Demo mode", description: "Password reset is disabled. Just sign in with any ID and password." });
+      setMode("login");
       return;
     }
     setIsLoading(true);
@@ -131,7 +136,7 @@ export default function AdminAuth() {
           </CardTitle>
           <CardDescription>
             {mode === "login"
-              ? "Sign in to access the admin dashboard"
+              ? "Demo mode — enter any ID and password to continue"
               : "Enter your email to receive a reset link"}
           </CardDescription>
         </CardHeader>
@@ -139,8 +144,8 @@ export default function AdminAuth() {
           {mode === "login" ? (
             <form onSubmit={handleLogin} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="admin@assetbridge.com" className="bg-background" />
+                <Label htmlFor="email">ID / Email</Label>
+                <Input id="email" type="text" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter any ID or email" className="bg-background" />
                 {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
               </div>
               <div className="space-y-2">

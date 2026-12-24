@@ -2,6 +2,25 @@ import React, { createContext, useContext, useEffect, useState, ReactNode } from
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
+// ---------------------------------------------------------------------------
+// DEMO MODE — authentication is intentionally bypassed for the stakeholder
+// demo. Anyone can sign in with any non-empty ID and password. To restore
+// real Supabase authentication, set DEMO_AUTH to false.
+// ---------------------------------------------------------------------------
+export const DEMO_AUTH = true;
+const DEMO_SESSION_KEY = "assetbridge_demo_session";
+
+function buildDemoUser(identifier: string): User {
+  return {
+    id: "demo-user",
+    email: identifier,
+    app_metadata: {},
+    user_metadata: { full_name: identifier },
+    aud: "authenticated",
+    created_at: new Date().toISOString(),
+  } as unknown as User;
+}
+
 type AppRole = "admin" | "moderator" | "user";
 
 interface AuthContextType {
@@ -39,6 +58,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
+    if (DEMO_AUTH) {
+      const saved = localStorage.getItem(DEMO_SESSION_KEY);
+      if (saved) {
+        setUser(buildDemoUser(saved));
+        setRole("admin");
+      }
+      setLoading(false);
+      return;
+    }
+
     let isMounted = true;
 
     const syncAuthState = async (nextSession: Session | null) => {
@@ -79,11 +108,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn = async (email: string, password: string) => {
+    if (DEMO_AUTH) {
+      const identifier = email.trim();
+      if (!identifier || !password) {
+        return { error: new Error("Please enter an ID and a password") };
+      }
+      setUser(buildDemoUser(identifier));
+      setRole("admin");
+      setLoading(false);
+      localStorage.setItem(DEMO_SESSION_KEY, identifier);
+      return { error: null };
+    }
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     return { error: error as Error | null };
   };
 
   const signUp = async (email: string, password: string, fullName: string) => {
+    if (DEMO_AUTH) {
+      return signIn(email, password);
+    }
     const redirectUrl = `${window.location.origin}/admin`;
     const { error } = await supabase.auth.signUp({
       email,
@@ -97,7 +140,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signOut = async () => {
-    await supabase.auth.signOut();
+    if (!DEMO_AUTH) {
+      await supabase.auth.signOut();
+    }
+    localStorage.removeItem(DEMO_SESSION_KEY);
+    setUser(null);
+    setSession(null);
     setRole(null);
   };
 
